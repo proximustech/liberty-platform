@@ -114,9 +114,9 @@
           <%= user.email %>
         </div>
         <div class="lp_register_container_body">
-          <% let roleName = undefined %> <% roleName =
-          rolesUuidMap.get(user.role_uuid) %> <% if(roleName==undefined){
-          roleName="-"} %>
+          <% let roleName = undefined %>
+          <% roleName = rolesUuidMap.get(user.role_uuid) %>
+          <% if(roleName==undefined){ roleName="-"} %>
           <p>
             <strong>Name:</strong>
             <%= user.name %> <%= user.last_name %>

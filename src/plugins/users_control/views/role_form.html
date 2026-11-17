@@ -183,10 +183,8 @@
   <% } %>
 
   <sl-tab-panel name="general">
-    <% let fieldsEnabled = false; if
-    (UserHasPermissionOnElement(userPermissions,[prefix+'.role'],['write'])) {
-    fieldsEnabled = true }%> <%-
-    roleFieldRender("role","name",role.name,roleMetadata.name,fieldsEnabled) %>
+    <% let fieldsEnabled = false; if (UserHasPermissionOnElement(userPermissions,[prefix+'.role'],['write'])) { fieldsEnabled = true }%>
+    <%- roleFieldRender("role","name",role.name,roleMetadata.name,fieldsEnabled) %>     
   </sl-tab-panel>
   <sl-tab-panel id="permissions" name="permissions">
     <%- permissionsModulesContent %>
