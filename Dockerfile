@@ -4,5 +4,5 @@ WORKDIR /app
 #RUN apt update
 COPY ./ /app/
 RUN cd /app
-RUN npm install --force
+RUN npm install
 CMD ["npm","start"]
