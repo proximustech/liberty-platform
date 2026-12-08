@@ -1,9 +1,9 @@
 import type { EntityManager } from "@mikro-orm/core";
 import { Seeder } from "@mikro-orm/seeder";
-import { Author, Book } from "../plugins/mikroorm/entities/index";
+import { Author, Book } from "../plugins/_mikroorm/entities/index";
 
-import { AuthorFactory } from "../plugins/mikroorm/factories/author_factory";
-import { BookFactory } from "../plugins/mikroorm/factories/book_factory";
+import { AuthorFactory } from "../plugins/_mikroorm/factories/author_factory";
+import { BookFactory } from "../plugins/_mikroorm/factories/book_factory";
 
 export class DatabaseSeeder extends Seeder {
   async run(em: EntityManager): Promise<void> {

@@ -3,7 +3,8 @@
   "version": "1.0.2",
   "description": "-",
   "scripts": {
-    "build": "tsc -p tsconfig.build.json --noCheck && node scripts/build-assets.js",
+    "clean": "node scripts/clean.js",
+    "build": "npm run clean && tsc -p tsconfig.build.json --noCheck && node scripts/build-assets.js",
     "start": "ts-node-dev src/server.ts",
     "bootstrap": "ts-node src/plugins/users_control/scripts/bootstrap.ts",
     "script": "ts-node-dev",
@@ -16,9 +17,6 @@
   "license": "MIT",
   "dependencies": {
     "@koa/ejs": "^5.1.0",
-    "@mikro-orm/cli": "^6.3.10",
-    "@mikro-orm/core": "^6.3.10",
-    "@mikro-orm/sqlite": "^6.3.10",
     "@types/koa": "^2.15.0",
     "@types/koa-ejs": "^4.3.3",
     "@types/koa-passport": "^6.0.3",
@@ -43,7 +41,6 @@
     "passport-openidconnect": "^0.1.2",
     "pino-pretty": "^13.0.0",
     "reflect-metadata": "^0.2.2",
-    "sqlite3": "^5.1.7",
     "ts-node": "^10.9.2",
     "tsyringe": "^4.8.0",
     "typescript": "^5.6.2",

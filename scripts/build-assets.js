@@ -14,7 +14,8 @@ const from = path.join(root, "src");
 const to = path.join(root, "dist");
 
 const EXCLUDED_DIRS = new Set(["node_modules", ".git", "dist"]);
-const EXCLUDED_EXTENSIONS = new Set([".ts", ".tsx"]);
+// TypeScript sources plus editor/OS backup files (*.bak, *.orig, *.swp, *~).
+const EXCLUDED_EXTENSIONS = new Set([".ts", ".tsx", ".bak", ".orig", ".swp"]);
 
 function shouldCopy(source) {
   const name = path.basename(source);
@@ -24,7 +25,7 @@ function shouldCopy(source) {
     return !EXCLUDED_DIRS.has(name);
   }
 
-  return !EXCLUDED_EXTENSIONS.has(path.extname(name));
+  return !EXCLUDED_EXTENSIONS.has(path.extname(name)) && !name.endsWith("~");
 }
 
 fs.mkdirSync(to, { recursive: true });
