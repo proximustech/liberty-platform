@@ -3,7 +3,7 @@
   "version": "1.0.2",
   "description": "-",
   "scripts": {
-    "build": "tsc --build",
+    "build": "tsc -p tsconfig.build.json --noCheck && node scripts/build-assets.js",
     "start": "ts-node-dev src/server.ts",
     "bootstrap": "ts-node src/plugins/users_control/scripts/bootstrap.ts",
     "script": "ts-node-dev",

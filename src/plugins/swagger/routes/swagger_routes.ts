@@ -1,8 +1,9 @@
 import Router from "koa-router";
 import { koaSwagger } from "koa2-swagger-ui";
+import * as path from "path";
 const yamljs = require("yamljs");
 
-const spec = yamljs.load("./src/plugins/swagger/openapi.yaml");
+const spec = yamljs.load(path.join(__dirname, "../openapi.yaml"));
 
 let getRouter = (viewVars: any) => {
   viewVars = {};

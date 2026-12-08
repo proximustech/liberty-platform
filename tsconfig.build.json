@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "noEmit": false,
+    "declaration": false,
+    "sourceMap": false
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": [
+    "node_modules",
+    "**/node_modules",
+    "dist",
+    "tests",
+    //"src/plugins/reactjs/**",
+    //"src/plugins/vuejs/**",
+    "src/plugins/_*"
+  ]
+}

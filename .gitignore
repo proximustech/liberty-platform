@@ -8,3 +8,5 @@ src/plugins/_*
 src/static/_*
 
 host.png
+
+dist

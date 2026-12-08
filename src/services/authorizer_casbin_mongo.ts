@@ -2,6 +2,7 @@ import { IAuthorizer } from "../interfaces/authorizer_interface";
 import { newEnforcer, Enforcer } from "casbin";
 import { MongoAdapter } from "casbin-mongodb-adapter";
 import { Config } from "../values/config";
+import * as path from "path";
 
 export class AuthorizerCasbinMongo implements IAuthorizer {
   enforcer: Enforcer;
@@ -18,7 +19,7 @@ export class AuthorizerCasbinMongo implements IAuthorizer {
     });
 
     this.enforcer = await newEnforcer(
-      "./src/authorizers/casbin/model.conf",
+      path.join(__dirname, "../authorizers/casbin/model.conf"),
       adapter,
     );
   }

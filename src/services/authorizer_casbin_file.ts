@@ -1,5 +1,6 @@
 import { IAuthorizer } from "../interfaces/authorizer_interface";
 import { newEnforcer, Enforcer } from "casbin";
+import * as path from "path";
 
 export class AuthorizerCasbinFile implements IAuthorizer {
   enforcer: Enforcer;
@@ -11,8 +12,8 @@ export class AuthorizerCasbinFile implements IAuthorizer {
 
   async initialize() {
     this.enforcer = await newEnforcer(
-      "./src/authorizers/casbin/model.conf",
-      "./src/authorizers/casbin/policy.csv",
+      path.join(__dirname, "../authorizers/casbin/model.conf"),
+      path.join(__dirname, "../authorizers/casbin/policy.csv"),
     );
   }
 

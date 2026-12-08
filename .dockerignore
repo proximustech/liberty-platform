@@ -1,8 +1,20 @@
+# Version control
+
 .git
-.gitignore
-node_modules
-**/*.sqlite
+**/.git
+
+# Installed dependencies at any depth
+
+**/node_modules
+
+# Local build output
+
+dist
+
+# Local / ignored artifacts (mirrors .gitignore runtime state)
+
 .scannerwork
+**/*.sqlite
 tests.js
 src/plugins/_*
 src/static/_*
