@@ -1,4 +1,4 @@
-# Build with: docker build -t lp .
+# Build with: docker build -t liberty-platform .
 # Create container with:
 #    
 # docker run \
