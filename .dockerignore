@@ -1,0 +1,8 @@
+.git
+.gitignore
+node_modules
+**/*.sqlite
+.scannerwork
+tests.js
+src/plugins/_*
+src/static/_*
