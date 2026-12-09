@@ -1,4 +1,4 @@
-# Run with: docker compose up --build
+# Run with: docker compose up
 #
 # Values can be overridden from the shell or a .env file next to this file:
 #   APP_KEYS=...
@@ -7,9 +7,6 @@
 
 services:
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
     image: liberty-platform:latest
     ports:
       - "8000:8000"
