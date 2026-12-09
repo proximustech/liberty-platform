@@ -1,13 +1,15 @@
 # Build with: docker build -t liberty-platform .
+# Include a private plugin (src/plugins/_*) in the image by naming it:
+#     docker build --build-arg PLUGINS=_liberty_flag -t liberty-platform .
 # Create container with:
 #    
 # docker run \
-# --name lp \
+# --name liberty-platform \
 # -p 8000:8000 \
 # -e 'APP_KEYS="some log string for cookies management"' \
 # -e 'AUTHENTICATOR_USER_PASSWORD_PLUGIN_MONGO_URI=mongodb://admin:admin@127.0.0.1:27017/' \
 # -e 'CASBIN_MONGO_URI=mongodb://admin:admin@127.0.0.1:27017/' \
-# --rm --network=host lp
+# --rm --network=host liberty-platform
 
 # ---- shared base -----------------------------------------------------------
 FROM node:alpine AS base
@@ -15,6 +17,10 @@ WORKDIR /app
 
 # ---- build stage -----------------------------------------------------------
 FROM base AS build
+
+# Optional space/comma separated list of private plugins to include, e.g.
+# `--build-arg PLUGINS=_liberty_flag`. Empty means keep the default build.
+ARG PLUGINS=""
 
 # Toolchain for native modules: sqlite3 has no musl prebuild and compiles from
 # source on Alpine.
@@ -27,8 +33,9 @@ COPY ./ /app/
 
 # `npm run build` compiles the TypeScript and copies the non-TypeScript assets
 # (EJS views, static files, language packs) into dist/, producing a complete
-# build that `node dist/server.js` can run directly.
-RUN npm run build
+# build that `node dist/server.js` can run directly. The optional PLUGINS value
+# is forwarded so private plugins are compiled and copied as well.
+RUN npm run build ${PLUGINS}
 
 # Drop devDependencies (ts-node, ts-node-dev, jest, ...) from the shipped deps.
 RUN npm prune --omit=dev && npm cache clean --force

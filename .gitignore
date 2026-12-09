@@ -10,3 +10,4 @@ src/static/_*
 host.png
 
 dist
+.tsconfig.build.tmp.json
