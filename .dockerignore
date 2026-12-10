@@ -16,9 +16,11 @@ dist
 .scannerwork
 **/*.sqlite
 tests.js
-# Private plugins stay in the build context so a requested one can be compiled
-# in (`--build-arg PLUGIN=_liberty_flag`); scripts/build.js keeps every plugin
-# that was not requested out of dist/ and therefore out of the final image.
+# Private plugins (and their src/static/_<plugin> mirrors) stay in the build
+# context so a requested one can be compiled in (`--build-arg PLUGIN=_liberty_flag`);
+# scripts/build.js keeps every plugin/static dir that was not requested out of
+# dist/ and therefore out of the final image.
 # "ignore" directories inside plugins never belong to the build or the image.
 src/plugins/**/ignore
-src/static/_*
+# Shared static assets that must stay out of the build/image for now.
+src/static/_lib

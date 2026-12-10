@@ -1,6 +1,6 @@
 # Build with: docker build -t liberty-platform .
 # Include a private plugin (src/plugins/_*) in the image by naming it:
-#     docker build --build-arg PLUGINS=_liberty_flag -t liberty-platform .
+#     docker build --build-arg PLUGINS=_liberty_flag -t liberty-flag .
 # Create container with:
 #    
 # docker run \
